@@ -520,7 +520,7 @@ with nav_mid:
     selected_page = st.radio(
         "Navigasi",
         options=pages,
-        index=pages.index(st.session_state["active_page"]),
+        key="active_page",
         horizontal=True,
         label_visibility="collapsed",
     )
@@ -747,11 +747,16 @@ if selected_page == "Overview":
             )
 
         with st.container(border=True):
-            uma_tks = sorted(sub_h.loc[sub_h["actual_uma"] == 1, "ticker"].unique())
-            preview_options = uma_tks if uma_tks else sorted(sub_h["ticker"].unique())
+            all_tks = sorted(sub_h["ticker"].unique())
+            if "DEWI" in all_tks:
+                all_tks.remove("DEWI")
+                preview_options = ["DEWI"] + all_tks
+            else:
+                preview_options = all_tks
+
             p_head1, p_head2 = st.columns([1.6, 1.0], vertical_alignment="center")
             with p_head1:
-                st.markdown('<div style="font-size:0.95rem; font-weight:800; color:#18181B;">Quick UMA Chart</div>', unsafe_allow_html=True)
+                st.markdown('<div style="font-size:0.95rem; font-weight:800; color:#18181B;">Quick Stock Chart</div>', unsafe_allow_html=True)
             with p_head2:
                 quick_tk = st.selectbox("Quick Ticker", preview_options, index=0, label_visibility="collapsed")
 
