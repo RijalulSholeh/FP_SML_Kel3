@@ -435,18 +435,20 @@ def resolve_dir(candidates):
 
 
 @st.cache_data
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+@st.cache_data
 def load_all_data():
-    base_dir = resolve_dir(["outputs", "data", "."])
-    preds = pd.read_csv(os.path.join(base_dir, "dashboard_predictions.csv"))
+    preds = pd.read_csv(os.path.join(BASE_DIR, "dashboard_predictions.csv"))
     preds["date"] = pd.to_datetime(preds["date"])
-    ohlcv = pd.read_csv(os.path.join(base_dir, "ohlcv_idx_2026.csv"))
+    ohlcv = pd.read_csv(os.path.join(BASE_DIR, "ohlcv_idx_2026.csv"))
     ohlcv["date"] = pd.to_datetime(ohlcv["date"])
-    uma = pd.read_csv(os.path.join(base_dir, "uma_notices_2026.csv"))
+    uma = pd.read_csv(os.path.join(BASE_DIR, "uma_notices_2026.csv"))
     uma["uma_date"] = pd.to_datetime(uma["uma_date"])
-    t1 = pd.read_csv(os.path.join(base_dir, "table1_main_results.csv"))
-    t2 = pd.read_csv(os.path.join(base_dir, "table2_smote_replication.csv"))
-    t3 = pd.read_csv(os.path.join(base_dir, "table3_abrupt_vs_gradual.csv"))
-    t4 = pd.read_csv(os.path.join(base_dir, "table4_lift_decay.csv"))
+    t1 = pd.read_csv(os.path.join(BASE_DIR, "table1_main_results.csv"))
+    t2 = pd.read_csv(os.path.join(BASE_DIR, "table2_smote_replication.csv"))
+    t3 = pd.read_csv(os.path.join(BASE_DIR, "table3_abrupt_vs_gradual.csv"))
+    t4 = pd.read_csv(os.path.join(BASE_DIR, "table4_lift_decay.csv"))
     return preds, ohlcv, uma, t1, t2, t3, t4
 
 
