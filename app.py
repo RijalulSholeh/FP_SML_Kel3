@@ -434,7 +434,6 @@ def resolve_dir(candidates):
     return "."
 
 
-@st.cache_data
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 @st.cache_data
