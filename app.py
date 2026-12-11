@@ -932,7 +932,7 @@ elif selected_page == "Ticker Inspector":
         with c_f1:
             filter_only_uma = st.checkbox(
                 f"Hanya emiten dengan pengumuman UMA pada {selected_horizon} ({len(uma_tickers_in_test)} emiten)",
-                value=bool(uma_tickers_in_test),
+                value=False,
             )
         with c_f2:
             ticker_options = uma_tickers_in_test if (filter_only_uma and uma_tickers_in_test) else all_test_tickers
