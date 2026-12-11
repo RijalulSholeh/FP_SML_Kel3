@@ -524,7 +524,6 @@ with nav_mid:
         horizontal=True,
         label_visibility="collapsed",
     )
-    st.session_state["active_page"] = selected_page
 
 with nav_right:
     c_h, c_m = st.columns([0.85, 1.35])
@@ -621,14 +620,18 @@ if selected_page == "Overview":
             )
             btn1, btn2 = st.columns(2)
             with btn1:
-                if st.button("🚀 Scan CSV Baru", type="primary", use_container_width=True):
-                    st.session_state["active_page"] = "Live Detector"
-                    st.rerun()
+                st.button(
+                    "🚀 Scan CSV Baru",
+                    type="primary",
+                    use_container_width=True,
+                    on_click=lambda: st.session_state.update({"active_page": "Live Detector"}),
+                )
             with btn2:
-                if st.button("🔍 Bedah Emiten", use_container_width=True):
-                    st.session_state["active_page"] = "Ticker Inspector"
-                    st.rerun()
-
+                st.button(
+                    "🔍 Bedah Emiten",
+                    use_container_width=True,
+                    on_click=lambda: st.session_state.update({"active_page": "Ticker Inspector"}),
+                )
             st.markdown(
                 f"""
                 <div style="margin-top:14px; font-size:0.78rem; font-weight:700; color:#18181B;">
